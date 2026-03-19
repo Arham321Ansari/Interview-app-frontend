@@ -178,7 +178,7 @@ useEffect(() => {
       const field = localStorage.getItem("field");
       const difficulty = localStorage.getItem("difficulty");
 
-        fetch("http://localhost:5000/api/interview/questions",{
+        fetch("https://mockify-interview-app.onrender.com/api/interview/questions",{
           method: "Post",
           headers: {
                 "Content-Type": "application/json"
@@ -194,7 +194,7 @@ useEffect(() => {
 
     },[]);
     const generateFollowup = async(question,answer)=>{
-      const res = await fetch("http://localhost:5000/api/interview/followup",{
+      const res = await fetch("https://mockify-interview-app.onrender.com/api/interview/followup",{
         method:"Post",
         headers:{
           "Content-Type": "application/json"
@@ -227,7 +227,7 @@ useEffect(() => {
 
         const userId = localStorage.getItem("userId");
         const field = localStorage.getItem("field");
-        await fetch("http://localhost:5000/api/interview/submit",{
+        await fetch("https://mockify-interview-app.onrender.com/api/interview/submit",{
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

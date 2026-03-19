@@ -5,7 +5,7 @@ function InterviewDetail(){
     const {id} = useParams();
     const [interviews,setInterviews] = useState(null);
     useEffect(()=>{
-        fetch(`http://localhost:5000/api/interview/detail/${id}`)
+        fetch(`https://mockify-interview-app.onrender.com/api/interview/detail/${id}`)
         .then(res=>res.json())
         .then(data=>setInterviews(data))
         .catch((err)=>console.error(err));

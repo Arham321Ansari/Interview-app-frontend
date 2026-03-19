@@ -8,7 +8,7 @@ function History(){
     useEffect(()=>{
         const userId = localStorage.getItem("userId");
 
-        fetch(`http://localhost:5000/api/interview/history/${userId}`)
+        fetch(`https://mockify-interview-app.onrender.com/api/interview/history/${userId}`)
         .then(res => res.json())
         .then(data => setInterviews(data))
         .catch(err => console.log(err));
