@@ -44,7 +44,7 @@ function Register() {
         "template_64sv31m",
         {
           to_email: user_email,
-          passcode: `Your OTP is: ${newNum}`
+          message: newNum
         },
         "OoTE_fUfZaodIqpYv"
       );
@@ -53,7 +53,7 @@ function Register() {
     }
     const handleVerify = (e)=>{
       e.preventDefault();
-      if(typedNum===verifyNum){
+      if(Number(typedNum)===Number(verifyNum)){
         setChk(true);
         alert("Verified ✅");
       }
