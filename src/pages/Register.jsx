@@ -2,16 +2,26 @@ import { useState } from "react"
 import API from '../services/api'
 import { Router } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import emailjs from "@emailjs/browser";
 
 function Register() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [verifyNum, setVerifyNum] = useState(0);
+    const [typedNum, setTypedNum] = useState(-1);
+    const [chk,setChk] = useState(false);
     const navigate = useNavigate();
 
     const handleSubmit = async (e)=>{
         e.preventDefault();
+        if(chk==false){
+          alert("user Not Verified");
+          return;
+        }
+
         try{
+            
             const res = await API.post('/register',{
                 name,
                 email,
@@ -24,6 +34,32 @@ function Register() {
             alert(error, "Registration failed");
         }
     }
+    const handleSend = ()=>{
+      const newNum = Math.floor(1000 + Math.random()*9000);
+      setVerifyNum(newNum);
+      const user_email = email
+      emailjs.send(
+        "service_jizz46j",
+        "template_64sv31m",
+        {
+          to_email: user_email,
+          message: `Your OTP is: ${newNum}`
+        },
+        "OoTE_fUfZaodIqpYv"
+      );
+      alert("OTP send check your mail");
+
+    }
+    const handleVerify = ()=>{
+      if(typedNum===verifyNum){
+        setChk(true);
+        alert("Verified ✅");
+      }
+      else{
+        alert("Wrong OTP ❗❗")
+      }
+    }
+    
 
   return (
     // <div>
@@ -107,6 +143,9 @@ function Register() {
                      focus:outline-none"
           required
         />
+        <button type="button" onClick={handleSend}>Send OTP</button>
+        <input placeholder="Type number send on email" type="Number" onChange={(e)=>setTypedNum(Number(e.target.value))}/>
+        <button onClick={handleVerify}>Verify</button>
       </div>
 
       <div className="relative group">
