@@ -44,7 +44,7 @@ function Register() {
         "template_64sv31m",
         {
           to_email: user_email,
-          message: `Your OTP is: ${newNum}`
+          passcode: `Your OTP is: ${newNum}`
         },
         "OoTE_fUfZaodIqpYv"
       );
