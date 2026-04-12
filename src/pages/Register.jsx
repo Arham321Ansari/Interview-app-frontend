@@ -28,6 +28,7 @@ function Register() {
                 password
             });
             alert("USer Registered Successfully ✅");
+            navigate('/');
 
 
         }catch(error){
@@ -145,9 +146,37 @@ function Register() {
                      focus:outline-none"
           required
         />
-        <button type="button" onClick={handleSend}>Send OTP</button>
-        <input placeholder="Type number send on email" type="Number" onChange={(e)=>setTypedNum(Number(e.target.value))}/>
-        <button onClick={handleVerify}>Verify</button>
+         <button 
+            type="button" 
+            onClick={handleSend}
+            className="w-full bg-gradient-to-r from-indigo-500 to-cyan-500 
+                      hover:from-indigo-600 hover:to-cyan-600
+                      text-white py-3 sm:py-4 text-lg font-semibold 
+                      rounded-xl shadow-lg hover:shadow-indigo-500/30
+                      transition-all duration-300 hover:-translate-y-1">
+            Send OTP
+          </button>
+        <input 
+          type="number"
+          placeholder="Enter OTP"
+          onChange={(e)=>setTypedNum(Number(e.target.value))}
+          className="w-full p-4 text-lg 
+                    bg-white/10 backdrop-blur-sm 
+                    border border-white/20 rounded-xl 
+                    text-white placeholder-white/50
+                    focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 
+                    focus:outline-none text-center tracking-widest"
+        />
+        <button 
+          type="button"
+          onClick={handleVerify}
+          className="w-full bg-gradient-to-r from-green-500 to-emerald-500 
+                    hover:from-green-600 hover:to-emerald-600
+                    text-white py-3 sm:py-4 text-lg font-semibold 
+                    rounded-xl shadow-lg hover:shadow-green-500/30
+                    transition-all duration-300 hover:-translate-y-1">
+          Verify OTP
+        </button>
       </div>
 
       <div className="relative group">
