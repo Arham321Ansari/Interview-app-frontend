@@ -34,7 +34,8 @@ function Register() {
             alert(error, "Registration failed");
         }
     }
-    const handleSend = ()=>{
+    const handleSend = (e)=>{
+      e.preventDefault();
       const newNum = Math.floor(1000 + Math.random()*9000);
       setVerifyNum(newNum);
       const user_email = email
@@ -50,7 +51,8 @@ function Register() {
       alert("OTP send check your mail");
 
     }
-    const handleVerify = ()=>{
+    const handleVerify = (e)=>{
+      e.preventDefault();
       if(typedNum===verifyNum){
         setChk(true);
         alert("Verified ✅");
