@@ -146,6 +146,7 @@ function Register() {
                      focus:outline-none"
           required
         />
+        <br /><br />
          <button 
             type="button" 
             onClick={handleSend}
@@ -156,6 +157,7 @@ function Register() {
                       transition-all duration-300 hover:-translate-y-1">
             Send OTP
           </button>
+          <br /><br />
         <input 
           type="number"
           placeholder="Enter OTP"
@@ -167,6 +169,7 @@ function Register() {
                     focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 
                     focus:outline-none text-center tracking-widest"
         />
+        <br /><br />
         <button 
           type="button"
           onClick={handleVerify}
